@@ -2,34 +2,23 @@ package com.pi.model;
 
 import java.time.LocalDateTime;
 
-public class Prestador extends Usuario {
+public class Prestador extends Pessoa {
 
     private Categoria categoria;
-    private String descricaoProfissional;
-    private String endereco;
-    private String cidade;
-    private Estado estado;
-    private StatusAprovacao statusAprovacao;
+    private String descricao;
+    private boolean ativo;
 
-    public Prestador(long id, String nome, String email, String cpf, String senha,
-                     TipoUsuario tipoUsuario, LocalDateTime dataCadastro, Status status,
-                     Categoria categoria, String descricaoProfissional, String endereco,
-                     String cidade, Estado estado, StatusAprovacao statusAprovacao) {
-        super(id, nome, email, cpf, senha, tipoUsuario, dataCadastro, status);
-        this.categoria = categoria;
-        this.descricaoProfissional = descricaoProfissional;
-        this.endereco = endereco;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.statusAprovacao = statusAprovacao;
+    public Prestador(long id, String nome, String email, String telefone,
+                     Categoria categoria, String descricao, boolean ativo) {
+        super(id, nome, email, telefone);
+        setCategoria(categoria);
+        setDescricao(descricao);
+        setAtivo(ativo);
     }
 
-    public Prestador(String nome, String email, String cpf, String senha,
-                     TipoUsuario tipoUsuario, LocalDateTime dataCadastro, Status status,
-                     Categoria categoria, String descricaoProfissional, String endereco,
-                     String cidade, Estado estado, StatusAprovacao statusAprovacao) {
-        this(-1, nome, email, cpf, senha, tipoUsuario, dataCadastro, status, categoria,
-                descricaoProfissional, endereco, cidade, estado, statusAprovacao);
+    public Prestador(String nome, String email, String telefone,
+                     Categoria categoria, String descricao, boolean ativo) {
+        this(-1, nome, email, telefone, categoria, descricao, ativo);
     }
 
     public Categoria getCategoria() {
@@ -40,43 +29,19 @@ public class Prestador extends Usuario {
         this.categoria = categoria;
     }
 
-    public String getDescricaoProfissional() {
-        return descricaoProfissional;
+    public String getDescricao() {
+        return descricao;
     }
 
-    public void setDescricaoProfissional(String descricaoProfissional) {
-        this.descricaoProfissional = descricaoProfissional;
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
-    public String getEndereco() {
-        return endereco;
+    public boolean isAtivo() {
+        return ativo;
     }
 
-    public void setEndereco(String endereco) {
-        this.endereco = endereco;
-    }
-
-    public String getCidade() {
-        return cidade;
-    }
-
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
-    }
-
-    public Estado getEstado() {
-        return estado;
-    }
-
-    public void setEstado(Estado estado) {
-        this.estado = estado;
-    }
-
-    public StatusAprovacao getStatusAprovacao() {
-        return statusAprovacao;
-    }
-
-    public void setStatusAprovacao(StatusAprovacao statusAprovacao) {
-        this.statusAprovacao = statusAprovacao;
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 }

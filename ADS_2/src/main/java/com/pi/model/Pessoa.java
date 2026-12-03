@@ -1,33 +1,21 @@
 package com.pi.model;
 
-import java.time.LocalDateTime;
-
-public class Usuario {
+public class Pessoa {
 
     private long id;
     private String nome;
     private String email;
-    private String cpf;
-    private String senha;
-    private TipoUsuario tipoUsuario;
-    private LocalDateTime dataCadastro;
-    private Status status;
+    private String telefone;
 
-    public Usuario(long id, String nome, String email, String cpf, String senha,
-                   TipoUsuario tipoUsuario, LocalDateTime dataCadastro, Status status) {
+    public Pessoa(long id, String nome, String email, String telefone) {
         setIdUsuario(id);
         setNome(nome);
         setEmail(email);
-        setCpf(cpf);
-        setSenha(senha);
-        setTipoUsuario(tipoUsuario);
-        setDataCadastro(dataCadastro);
-        setStatus(status);
+        setTelefone(telefone);
     }
 
-    public Usuario(String nome, String email, String cpf, String senha,
-                   TipoUsuario tipoUsuario, LocalDateTime dataCadastro, Status status) {
-        this(-1, nome, email, cpf, senha, tipoUsuario, dataCadastro, status);
+    public Pessoa(String nome, String email, String telefone) {
+        this(-1, nome, email, telefone);
     }
 
     public long getIdUsuario() {
@@ -43,7 +31,7 @@ public class Usuario {
     }
 
     public void setNome(String nome) {
-        if (nome.matches("^[\\\\p{L}´^~]+$")) {
+        if (nome.matches("^[\\p{L}´^~]+$")) {
             this.nome = nome;
             return;
         }
@@ -62,51 +50,16 @@ public class Usuario {
         throw new IllegalArgumentException("Email inválido. ");
     }
 
-    public String getCpf() {
-        return cpf;
+    public String getTelefone() {
+        return telefone;
     }
 
-    public void setCpf(String cpf) {
-        if (CpfValidator.isValid(cpf)) {
-            this.cpf = cpf;
+    public void setTelefone(String telefone) {
+        if (telefone.matches("^\\(?[1-9]{2}\\)?\\s?(?:9\\d{4}|[2-8]\\d{3})-?\\d{4}$")) {
+            this.telefone = telefone;
             return;
         }
-        throw new IllegalArgumentException("Cpf inválido. ");
+        throw new IllegalArgumentException("Telefone inválido. ");
     }
 
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        if (senha.matches("^(?=.{8,30}$)(?=.*[^\\\\p{L}\\\\p{N}\\\\s]).+$")) {
-            this.senha = senha;
-            return;
-        }
-        throw new IllegalArgumentException("Senha inválido. ");
-    }
-
-    public TipoUsuario getTipoUsuario() {
-        return tipoUsuario;
-    }
-
-    public void setTipoUsuario(TipoUsuario tipoUsuario) {
-        this.tipoUsuario = tipoUsuario;
-    }
-
-    public LocalDateTime getDataCadastro() {
-        return dataCadastro;
-    }
-
-    public void setDataCadastro(LocalDateTime dataCadastro) {
-        this.dataCadastro = dataCadastro;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
 }
