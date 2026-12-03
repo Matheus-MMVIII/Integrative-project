@@ -8,7 +8,7 @@ public class Pessoa {
     private String telefone;
 
     public Pessoa(long id, String nome, String email, String telefone) {
-        setIdUsuario(id);
+        setId(id);
         setNome(nome);
         setEmail(email);
         setTelefone(telefone);
@@ -18,11 +18,11 @@ public class Pessoa {
         this(-1, nome, email, telefone);
     }
 
-    public long getIdUsuario() {
+    public long getId() {
         return id;
     }
 
-    public void setIdUsuario(long id) {
+    public void setId(long id) {
         this.id = id;
     }
 
