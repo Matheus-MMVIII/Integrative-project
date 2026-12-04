@@ -9,102 +9,153 @@ import com.pi.persistence.ICRUD;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 public class SindicoController {
 
-    private final ICRUD dao;
+    private final ICRUD<Sindico> dao;
 
-    public SindicoController(ICRUD dao) {
+    public SindicoController(ICRUD<Sindico> dao) {
         this.dao = dao;
     }
 
     public Sindico cadastrar(String nome, String email, String telefone,
                              String cpf, String senha) {
+
+        Sindico sindico = montarEValidar(nome, email, telefone, cpf, senha);
+
         try {
-            Sindico c = montarEValidar(nome, email, telefone, cpf, senha);
-            dao.inserir(c);
-            return c;
+            dao.inserir(sindico);
+            return sindico;
+
         } catch (SQLException e) {
-            // Tratamento para quando ja exste cadastro com os mesmos atributos unique
-            if ("23505".equals(e.getSQLState())) {
-                throw new RecursoDuplicadoException("Telefone ou email ja foram ultilizados no registro. ");
-            }
+            tratarDuplicidade(e);
+            throw erroPersistencia("cadastrar", e);
         }
-        return null;
     }
 
-    public void alterar(String nome, String email, String telefone,
-                        String cpf, String senha) {
+    public void alterar(long id, String nome, String email,
+                        String telefone, String cpf, String senha) {
+
         try {
-            Sindico c = montarEValidar(nome, telefone, email, cpf, senha);
-            dao.alterar(c);
+            Sindico existente = buscar(id);
+
+            Sindico atualizado = montarEValidar(
+                    nome, email, telefone, cpf, senha
+            );
+
+            atualizado.setId(id);
+
+            // Preserva a data original de cadastro.
+            atualizado.setDataCadastro(existente.getDataCadastro());
+
+            dao.alterar(atualizado);
+
         } catch (SQLException e) {
-            // Tratamento para quando ja exste cadastro com os mesmos atributos unique
-            if ("23505".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException("Telefone ou email ja foram ultilizados no registro. ");
-            }
+            tratarDuplicidade(e);
+            throw erroPersistencia("alterar", e);
         }
     }
 
     public void excluir(long id) {
+
         try {
-            dao.excluir(id);
-        } catch (SQLException e) {
-            // Tratamento para quando nao encontrar sindico com o id
-            if ("23503".equals(e.getSQLState())) {
-                throw new RecursoNaoEncontradoException("Síndico com esse id não encontrado. ");
+            boolean excluido = dao.excluir(id);
+
+            if (!excluido) {
+                throw new RecursoNaoEncontradoException("Síndico com esse ID não encontrado.");
             }
+
+        } catch (SQLException e) {
+
+            if ("23503".equals(e.getSQLState())) {
+                throw new RegraDeNegocioException("Não é possível excluir este síndico, " +
+                                "pois existem registros vinculados.");
+            }
+
+            throw erroPersistencia("excluir", e);
         }
     }
 
-    public Sindico buscar(int id) {
+    public Sindico buscar(long id) {
+
         try {
-            return (Sindico) dao.consultar(id);
-        } catch (SQLException e) {
-            // Tratamento para quando nao encontrar sindico com o id
-            if ("23503".equals(e.getSQLState())) {
-                throw new RecursoNaoEncontradoException("Síndico com esse id não encontrado. ");
+            Sindico sindico = dao.consultar(id);
+
+            if (sindico == null) {
+                throw new RecursoNaoEncontradoException("Síndico com esse ID não encontrado.");
             }
+
+            return sindico;
+
+        } catch (SQLException e) {
+            throw erroPersistencia("buscar", e);
         }
-        return null;
     }
 
     public List<Sindico> listar() {
+
         try {
             return dao.listagem();
+
         } catch (SQLException e) {
-            // Tratamento para quando nao encontrar sindico com o id
-            if ("23503".equals(e.getSQLState())) {
-                throw new RecursoNaoEncontradoException("Nenhum síndico foi encontrado. ");
-            }
+            throw erroPersistencia("listar", e);
         }
-        return List.of();
     }
 
-    private Sindico montarEValidar(String nome, String email, String telefone,
-                                   String cpf, String senha) throws RegraDeNegocioException {
+    private Sindico montarEValidar(String nome, String email, String telefone, String cpf,
+                                   String senha) {
+
         nome = limpar(nome);
+        email = limpar(email).toLowerCase(Locale.ROOT);
         telefone = limpar(telefone);
-        email = limpar(email);
-        cpf = limpar(cpf);
-        senha = limpar(senha);
+        cpf = cpf == null ? "" : cpf.replaceAll("\\D", "");
 
-        if (nome.length() < 3)
-            throw new RegraDeNegocioException("O nome deve ter pelo menos 3 letras.");
-        if (!telefone.matches("[0-9 ()-]{8,20}"))
-            throw new RegraDeNegocioException("Telefone inválido (use números, espaço, - e parênteses).");
-        if (!email.matches("[^@ ]+@[^@ ]+\\.[^@ ]+"))
-            throw new RegraDeNegocioException("E-mail inválido (exemplo: nome@site.com).");
-        if (cpf.isEmpty())
-            throw new RegraDeNegocioException("Informe o cpf.");
-        if (senha.isEmpty())
+        if (senha == null || senha.isBlank()) {
             throw new RegraDeNegocioException("Informe a senha.");
+        }
 
-        return new Sindico(nome, telefone, email, cpf, senha, LocalDateTime.now());
+        if (nome.length() < 3) {
+            throw new RegraDeNegocioException("O nome deve ter pelo menos 3 caracteres.");
+        }
+
+        String digitosTelefone = telefone.replaceAll("\\D", "");
+
+        if (!telefone.matches("[0-9()+. -]{8,20}") ||
+                digitosTelefone.length() < 8 ||
+                digitosTelefone.length() > 15) {
+
+            throw new RegraDeNegocioException("Telefone inválido.");
+        }
+
+        if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) {
+            throw new RegraDeNegocioException("E-mail inválido.");
+        }
+
+        return new Sindico(
+                nome,
+                telefone,
+                email,
+                cpf,
+                senha,
+                LocalDateTime.now()
+        );
     }
 
     private String limpar(String texto) {
-        return texto == null ? "" : texto.replace(";", " ").trim();
+        return texto == null ? "" : texto.trim();
     }
 
+    private void tratarDuplicidade(SQLException e) {
+
+        if ("23505".equals(e.getSQLState())) {
+            throw new RecursoDuplicadoException("Telefone, e-mail ou CPF já cadastrados.");
+        }
+    }
+
+    private IllegalStateException erroPersistencia(
+            String operacao, SQLException e) {
+
+        return new IllegalStateException("Erro ao " + operacao + " síndico no banco de dados.", e);
+    }
 }
