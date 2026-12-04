@@ -3,14 +3,17 @@ package com.pi.persistence;
 import com.pi.model.Pessoa;
 
 import java.sql.SQLException;
+import java.util.List;
 
-public interface ICRUD {
+public interface ICRUD<T extends Pessoa> {
 
-    public void inserir(Pessoa usuario) throws SQLException;
+    void inserir(T o) throws SQLException;
 
-    public Pessoa consultar(int id) throws SQLException;
+    T consultar(long id) throws SQLException;
 
-    public void alterar(Pessoa usuario) throws SQLException;
+    void alterar(T o) throws SQLException;
 
-    public void excluir(int id) throws SQLException;
+    boolean excluir(long id) throws SQLException;
+
+    List<T> listagem() throws SQLException;
 }
