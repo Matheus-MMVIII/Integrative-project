@@ -1,5 +1,7 @@
 package com.pi.model;
 
+import com.pi.exception.RegraDeNegocioException;
+
 import java.time.LocalDateTime;
 
 public class Sindico extends Pessoa {
@@ -38,7 +40,7 @@ public class Sindico extends Pessoa {
             this.cpf = cpf;
             return;
         }
-        throw new IllegalArgumentException("Cpf inválido. ");
+        throw new RegraDeNegocioException("Cpf inválido. ");
     }
 
     public String getSenha() {
