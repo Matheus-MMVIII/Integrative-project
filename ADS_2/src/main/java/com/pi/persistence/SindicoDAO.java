@@ -17,7 +17,7 @@ public class SindicoDAO implements ICRUD<Sindico> {
 
     @Override
     public void inserir(Sindico s) throws SQLException {
-        String sql = "insert into consultor(nome,telefone,email,cidade,uf) values(?,?,?,?,?)";
+        String sql = "insert into Sindico(nome,email,telefone,cpf,senha,dataCadastro) values(?,?,?,?,?,?)";
         try (PreparedStatement ps = conexao.prepareStatement(sql,
                 Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, s.getNome());
@@ -36,7 +36,7 @@ public class SindicoDAO implements ICRUD<Sindico> {
 
     @Override
     public Sindico consultar(long id) throws SQLException {
-        String sql = "select * from consultor where id_consultor = ?";
+        String sql = "select * from Sindico where idSindico = ?";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -48,8 +48,8 @@ public class SindicoDAO implements ICRUD<Sindico> {
 
     @Override
     public void alterar(Sindico s) throws SQLException {
-        String sql = "update consultor set nome=?, telefone=?, email=?, cidade=?, uf=? "
-                + "where id_consultor=?";
+        String sql = "update Sindico set nome=?, email=?, telefone=?, cpf=?, senha=?"
+                + "where idSindico=?";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setString(1, s.getNome());
             ps.setString(2, s.getEmail());
