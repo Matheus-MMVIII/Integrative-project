@@ -31,7 +31,6 @@ public class SindicoDAO implements ICRUD<Sindico> {
                 if (chaves.next()) s.setId(chaves.getLong(1));
             }
         }
-        throw new SQLException("Erro ao inserir sindico. ");
     }
 
     @Override
@@ -63,16 +62,16 @@ public class SindicoDAO implements ICRUD<Sindico> {
 
     @Override
     public boolean excluir(long id) throws SQLException {
-        String sql = "delete from consultor where id_consultor = ?";
+        String sql = "delete from Sindico where idSindico = ?";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setLong(1, id);
-            return ps.executeUpdate() == 0;
+            return ps.executeUpdate() == 1;
         }
     }
 
     @Override
     public List<Sindico> listagem() throws SQLException {
-        String sql = "select * from consultor order by nome";
+        String sql = "select * from Sindico order by nome";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
              try (ResultSet rs = ps.executeQuery()) {
                  List<Sindico> lista = new ArrayList<>();
@@ -85,7 +84,7 @@ public class SindicoDAO implements ICRUD<Sindico> {
     }
 
     private Sindico montar(ResultSet rs) throws SQLException {
-        return new Sindico(rs.getLong("id"), rs.getString("nome"),
+        return new Sindico(rs.getLong("idSindico"), rs.getString("nome"),
                 rs.getString("email"), rs.getString("telefone"),
                 rs.getString("cpf"), rs.getString("senha"),
                 rs.getTimestamp("dataCadastro").toLocalDateTime());
