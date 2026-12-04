@@ -1,11 +1,9 @@
 package com.pi.persistence;
 
-import com.pi.model.Pessoa;
-
 import java.sql.SQLException;
 import java.util.List;
 
-public interface ICRUD<T extends Pessoa> {
+public interface ICRUD<T> {
 
     void inserir(T o) throws SQLException;
 

@@ -48,7 +48,7 @@ public class Indicacao {
         this.idPrestador = idPrestador;
     }
 
-    public int setIdCategoria() {
+    public int getIdCategoria() {
         return idCategoria;
     }
 
