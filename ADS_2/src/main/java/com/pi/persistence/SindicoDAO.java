@@ -1,0 +1,93 @@
+package com.pi.persistence;
+
+import com.pi.model.Sindico;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class SindicoDAO implements ICRUD<Sindico> {
+
+    private final Connection conexao;
+
+    public SindicoDAO() throws Exception {
+        this.conexao = ConexaoBD.getConexao();
+    }
+
+    @Override
+    public void inserir(Sindico s) throws SQLException {
+        String sql = "insert into consultor(nome,telefone,email,cidade,uf) values(?,?,?,?,?)";
+        try (PreparedStatement ps = conexao.prepareStatement(sql,
+                Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, s.getNome());
+            ps.setString(2, s.getEmail());
+            ps.setString(3, s.getTelefone());
+            ps.setString(4, s.getCpf());
+            ps.setString(5, s.getSenha());
+            ps.setTimestamp(6, Timestamp.valueOf(s.getDataCadastro()));
+            ps.executeUpdate();
+            try (ResultSet chaves = ps.getGeneratedKeys()) {
+                if (chaves.next()) s.setId(chaves.getLong(1));
+            }
+        }
+        throw new SQLException("Erro ao inserir sindico. ");
+    }
+
+    @Override
+    public Sindico consultar(long id) throws SQLException {
+        String sql = "select * from consultor where id_consultor = ?";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return montar(rs);
+            }
+        }
+        throw new SQLException("Erro ao buscar por sindico. ");
+    }
+
+    @Override
+    public void alterar(Sindico s) throws SQLException {
+        String sql = "update consultor set nome=?, telefone=?, email=?, cidade=?, uf=? "
+                + "where id_consultor=?";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+            ps.setString(1, s.getNome());
+            ps.setString(2, s.getEmail());
+            ps.setString(3, s.getTelefone());
+            ps.setString(4, s.getCpf());
+            ps.setString(5, s.getSenha());
+            ps.setLong(6, s.getId());
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public boolean excluir(long id) throws SQLException {
+        String sql = "delete from consultor where id_consultor = ?";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            return ps.executeUpdate() == 0;
+        }
+    }
+
+    @Override
+    public List<Sindico> listagem() throws SQLException {
+        String sql = "select * from consultor order by nome";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+             try (ResultSet rs = ps.executeQuery()) {
+                 List<Sindico> lista = new ArrayList<>();
+                 while (rs.next()) {
+                     lista.add(montar(rs));
+                 }
+                 return lista;
+             }
+        }
+    }
+
+    private Sindico montar(ResultSet rs) throws SQLException {
+        return new Sindico(rs.getLong("id"), rs.getString("nome"),
+                rs.getString("email"), rs.getString("telefone"),
+                rs.getString("cpf"), rs.getString("senha"),
+                rs.getTimestamp("dataCadastro").toLocalDateTime());
+    }
+}
