@@ -5,6 +5,7 @@ import com.pi.exception.RecursoNaoEncontradoException;
 import com.pi.exception.RegraDeNegocioException;
 import com.pi.model.Sindico;
 import com.pi.persistence.ICRUD;
+import com.pi.persistence.ISindicoAutenticacaoDAO;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
@@ -90,6 +91,20 @@ public class SindicoController {
 
         } catch (SQLException e) {
             throw erroPersistencia("buscar", e);
+        }
+    }
+
+    public boolean autenticar(String email, String senha) {
+        if (email == null || email.isBlank() || senha == null || senha.isBlank()) {
+            return false;
+        }
+        if (!(dao instanceof ISindicoAutenticacaoDAO)) {
+            throw new IllegalStateException("O DAO configurado não oferece autenticação.");
+        }
+        try {
+            return ((ISindicoAutenticacaoDAO) dao).autenticar(email.trim(), senha);
+        } catch (SQLException e) {
+            throw erroPersistencia("autenticar", e);
         }
     }
 
