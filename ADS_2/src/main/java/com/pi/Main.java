@@ -34,7 +34,7 @@ public final class Main {
                 JOptionPane.showMessageDialog(null,
                         "Não foi possível conectar ao PostgreSQL.\n"
                         + erro.getMessage()
-                        + "\n\nConfira o serviço, o banco indica_ai e as variáveis DB_URL, DB_USER e DB_PASSWORD.",
+                        + "\n\nConfira o serviço, o banco indica_ai.",
                         "Falha de conexão", JOptionPane.ERROR_MESSAGE);
             }
         }

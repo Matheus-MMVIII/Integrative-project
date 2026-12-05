@@ -1,0 +1,28 @@
+
+
+
+
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: indica-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: indica_ai
+      POSTGRES_USER: indica_app
+      POSTGRES_PASSWORD: indica_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - indica_ai_postgres_data:/var/lib/postgresql/data
+      - ./sql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  indica_ai_postgres_data:
+

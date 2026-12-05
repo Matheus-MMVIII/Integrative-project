@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public final class ConexaoBD {
 
-    private static final String URL      = "jdbc:postgresql://localhost:5432/";
-    private static final String USUARIO  = "postgres";
-    private static final String SENHA    = "123456";
+    private static final String URL      = "jdbc:postgresql://localhost:5432/indica_ai";
+    private static final String USUARIO  = "indica_app";
+    private static final String SENHA    = "indica_dev";
 
     private ConexaoBD() {
     }
