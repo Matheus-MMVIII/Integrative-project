@@ -4,13 +4,13 @@ import java.time.LocalDateTime;
 
 public class Indicacao {
 
-    private int id;
-    private int idMorador;
-    private int idPrestador;
-    private int idCategoria;
+    private long id;
+    private long idMorador;
+    private long idPrestador;
+    private long idCategoria;
     private LocalDateTime dataIndicacao;
 
-    public Indicacao(int id, int idMorador, int idPrestador, int idCategoria,
+    public Indicacao(long id, long idMorador, long idPrestador, long idCategoria,
                      LocalDateTime dataIndicacao) {
         setId(id);
         setIdMorador(idMorador);
@@ -19,40 +19,40 @@ public class Indicacao {
         setDataIndicacao(dataIndicacao);
     }
 
-    public Indicacao(int idMorador, int idPrestador, int idCategoria,
+    public Indicacao(long idMorador, long idPrestador, long idCategoria,
                      LocalDateTime dataIndicacao) {
         this(-1, idMorador, idPrestador, idCategoria, dataIndicacao);
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
-    public int getIdMorador() {
+    public long getIdMorador() {
         return idMorador;
     }
 
-    public void setIdMorador(int idMorador) {
+    public void setIdMorador(long idMorador) {
         this.idMorador = idMorador;
     }
 
-    public int getIdPrestador() {
+    public long getIdPrestador() {
         return idPrestador;
     }
 
-    public void setIdPrestador(int idPrestador) {
+    public void setIdPrestador(long idPrestador) {
         this.idPrestador = idPrestador;
     }
 
-    public int getIdCategoria() {
+    public long getIdCategoria() {
         return idCategoria;
     }
 
-    public void setIdCategoria(int idCategoria) {
+    public void setIdCategoria(long idCategoria) {
         this.idCategoria = idCategoria;
     }
 

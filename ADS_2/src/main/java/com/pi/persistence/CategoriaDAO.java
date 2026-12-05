@@ -30,7 +30,7 @@ public class CategoriaDAO implements ICRUD<Categoria> {
 
             try (ResultSet chaves = ps.getGeneratedKeys()) {
                 if (chaves.next()) {
-                    c.setId(chaves.getInt(1));
+                    c.setId(chaves.getLong(1));
                 }
             }
         }
@@ -66,7 +66,7 @@ public class CategoriaDAO implements ICRUD<Categoria> {
 
             ps.setString(1, c.getNome());
             ps.setString(2, c.getDescricao());
-            ps.setInt(3, c.getId());
+            ps.setLong(3, c.getId());
 
             if (ps.executeUpdate() == 0) {
                 throw new SQLException(

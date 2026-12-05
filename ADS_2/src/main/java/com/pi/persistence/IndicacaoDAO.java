@@ -24,9 +24,9 @@ public class IndicacaoDAO implements ICRUD<Indicacao> {
         try (PreparedStatement ps = conexao.prepareStatement(
                 sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setInt(1, i.getIdMorador());
-            ps.setInt(2, i.getIdPrestador());
-            ps.setInt(3, i.getIdCategoria());
+            ps.setLong(1, i.getIdMorador());
+            ps.setLong(2, i.getIdPrestador());
+            ps.setLong(3, i.getIdCategoria());
             ps.setTimestamp(4, Timestamp.valueOf(i.getDataIndicacao()));
 
             ps.executeUpdate();
@@ -68,11 +68,11 @@ public class IndicacaoDAO implements ICRUD<Indicacao> {
 
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
 
-            ps.setInt(1, i.getIdMorador());
-            ps.setInt(2, i.getIdPrestador());
-            ps.setInt(3, i.getIdCategoria());
+            ps.setLong(1, i.getIdMorador());
+            ps.setLong(2, i.getIdPrestador());
+            ps.setLong(3, i.getIdCategoria());
             ps.setTimestamp(4, Timestamp.valueOf(i.getDataIndicacao()));
-            ps.setInt(5, i.getId());
+            ps.setLong(5, i.getId());
 
             if (ps.executeUpdate() == 0) {
                 throw new SQLException(

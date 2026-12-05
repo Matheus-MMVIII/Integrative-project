@@ -2,15 +2,15 @@ package com.pi.model;
 
 public class Categoria {
 
-    private int id;
+    private long id;
     private String nome;
     private String descricao;
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
