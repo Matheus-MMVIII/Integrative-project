@@ -31,7 +31,7 @@ public class Pessoa {
     }
 
     public void setNome(String nome) {
-        if (nome.matches("^[\\p{L}´^~]+$")) {
+        if (nome.matches("\"^[\\p{L}\\p{M}]+(?:[ '\\-][\\p{L}\\p{M}]+)*$\"")) {
             this.nome = nome;
             return;
         }

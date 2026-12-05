@@ -42,12 +42,12 @@ public class SindicoDAO implements ICRUD<Sindico> {
                 if (rs.next()) return montar(rs);
             }
         }
-        throw new SQLException("Erro ao buscar por sindico. ");
+        throw new SQLException("Síndico não encontrado.");
     }
 
     @Override
     public void alterar(Sindico s) throws SQLException {
-        String sql = "update Sindico set nome=?, email=?, telefone=?, cpf=?, senha=?"
+        String sql = "update Sindico set nome=?, email=?, telefone=?, cpf=?, senha=? "
                 + "where idSindico=?";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setString(1, s.getNome());
@@ -56,7 +56,9 @@ public class SindicoDAO implements ICRUD<Sindico> {
             ps.setString(4, s.getCpf());
             ps.setString(5, s.getSenha());
             ps.setLong(6, s.getId());
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Síndico não encontrado para alteração.");
+            }
         }
     }
 

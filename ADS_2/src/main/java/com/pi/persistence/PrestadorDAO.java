@@ -29,7 +29,7 @@ public class PrestadorDAO implements ICRUD<Prestador> {
             ps.setString(1, p.getNome());
             ps.setString(2, p.getEmail());
             ps.setString(3, p.getTelefone());
-            ps.setInt(4, p.getCategoria().getId());
+            ps.setLong(4, p.getCategoria().getId());
             ps.setString(5, p.getDescricao());
             ps.setBoolean(6, p.isAtivo());
 
@@ -82,7 +82,7 @@ public class PrestadorDAO implements ICRUD<Prestador> {
             ps.setString(1, p.getNome());
             ps.setString(2, p.getEmail());
             ps.setString(3, p.getTelefone());
-            ps.setInt(4, p.getCategoria().getId());
+            ps.setLong(4, p.getCategoria().getId());
             ps.setString(5, p.getDescricao());
             ps.setBoolean(6, p.isAtivo());
             ps.setLong(7, p.getId());

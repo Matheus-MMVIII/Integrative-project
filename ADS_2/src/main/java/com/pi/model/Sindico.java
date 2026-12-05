@@ -48,10 +48,9 @@ public class Sindico extends Pessoa {
     }
 
     public void setSenha(String senha) {
-        if (senha.matches("^(?=.{8,30}$)(?=.*[^\\p{L}\\p{N}\\s]).+$")) {
-            this.senha = senha;
-            return;
+        if (senha == null || senha.matches("^(?=.{8,30}$)(?=.*[^\\p{L}\\p{N}\\s]).+$")) {
+            throw new RegraDeNegocioException("Senha inválida. ");
         }
-        throw new IllegalArgumentException("Senha inválido. ");
+        this.senha = senha;
     }
 }

@@ -42,7 +42,7 @@ public class CategoriaController {
         buscar(id);
 
         Categoria categoria = montarEValidar(nome, descricao);
-        categoria.setId((int) id);
+        categoria.setId(id);
 
         try {
             dao.alterar(categoria);

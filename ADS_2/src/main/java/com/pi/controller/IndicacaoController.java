@@ -20,7 +20,7 @@ public class IndicacaoController {
         this.dao = dao;
     }
 
-    public Indicacao cadastrar(int idMorador, int idPrestador, int idCategoria) {
+    public Indicacao cadastrar(long idMorador, long idPrestador, long idCategoria) {
 
         validarReferencias(idMorador, idPrestador, idCategoria);
 
@@ -51,7 +51,7 @@ public class IndicacaoController {
         }
     }
 
-    public void alterar(long id, int idMorador, int idPrestador, int idCategoria,
+    public void alterar(long id, long idMorador, long idPrestador, long idCategoria,
                         LocalDateTime dataIndicacao) {
 
         buscar(id);
@@ -63,7 +63,7 @@ public class IndicacaoController {
         }
 
         Indicacao indicacao = new Indicacao(
-                (int) id,
+                id,
                 idMorador,
                 idPrestador,
                 idCategoria,
@@ -127,8 +127,7 @@ public class IndicacaoController {
         }
     }
 
-    private void validarReferencias(
-            int idMorador, int idPrestador, int idCategoria) {
+    private void validarReferencias(long idMorador, long idPrestador, long idCategoria) {
 
         if (idMorador <= 0) {
             throw new RegraDeNegocioException("Informe um morador válido.");
