@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MoradorDAO implements ICRUD<Morador> {
+public class MoradorDAO implements ICRUD<Morador>, AutoCloseable {
 
     private final Connection conexao;
 
@@ -127,5 +127,10 @@ public class MoradorDAO implements ICRUD<Morador> {
                 rs.getString("unidade"),
                 rs.getBoolean("ativo")
         );
+    }
+
+    @Override
+    public void close() throws SQLException {
+        conexao.close();
     }
 }

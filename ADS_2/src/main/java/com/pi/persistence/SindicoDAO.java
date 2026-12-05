@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class SindicoDAO implements ICRUD<Sindico> {
+public class SindicoDAO implements ICRUD<Sindico>, ISindicoAutenticacaoDAO, AutoCloseable {
 
     private final Connection conexao;
 
@@ -85,10 +85,26 @@ public class SindicoDAO implements ICRUD<Sindico> {
         }
     }
 
+    @Override
+    public boolean autenticar(String email, String senha) throws SQLException {
+        String sql = "SELECT senha FROM Sindico WHERE LOWER(email) = LOWER(?)";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+            ps.setString(1, email == null ? "" : email.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     private Sindico montar(ResultSet rs) throws SQLException {
         return new Sindico(rs.getLong("idSindico"), rs.getString("nome"),
                 rs.getString("email"), rs.getString("telefone"),
                 rs.getString("cpf"), rs.getString("senha"),
                 rs.getTimestamp("dataCadastro").toLocalDateTime());
+    }
+
+    @Override
+    public void close() throws SQLException {
+        conexao.close();
     }
 }

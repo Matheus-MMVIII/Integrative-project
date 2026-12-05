@@ -8,7 +8,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PrestadorDAO implements ICRUD<Prestador> {
+public class PrestadorDAO implements ICRUD<Prestador>, AutoCloseable {
 
     private final Connection conexao;
 
@@ -149,5 +149,10 @@ public class PrestadorDAO implements ICRUD<Prestador> {
                 rs.getString("descricao"),
                 rs.getBoolean("ativo")
         );
+    }
+
+    @Override
+    public void close() throws SQLException {
+        conexao.close();
     }
 }

@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class IndicacaoDAO implements ICRUD<Indicacao> {
+public class IndicacaoDAO implements ICRUD<Indicacao>, AutoCloseable {
 
     private final Connection conexao;
 
@@ -121,5 +121,10 @@ public class IndicacaoDAO implements ICRUD<Indicacao> {
                 rs.getInt("idCategoria"),
                 rs.getTimestamp("dataIndicacao").toLocalDateTime()
         );
+    }
+
+    @Override
+    public void close() throws SQLException {
+        conexao.close();
     }
 }

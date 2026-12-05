@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CategoriaDAO implements ICRUD<Categoria> {
+public class CategoriaDAO implements ICRUD<Categoria>, AutoCloseable {
 
     private final Connection conexao;
 
@@ -115,5 +115,10 @@ public class CategoriaDAO implements ICRUD<Categoria> {
         c.setDescricao(rs.getString("descricao"));
 
         return c;
+    }
+
+    @Override
+    public void close() throws SQLException {
+        conexao.close();
     }
 }
