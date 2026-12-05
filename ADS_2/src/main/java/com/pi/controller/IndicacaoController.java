@@ -20,8 +20,7 @@ public class IndicacaoController {
         this.dao = dao;
     }
 
-    public Indicacao cadastrar(int idMorador, int idPrestador,
-                               int idCategoria) {
+    public Indicacao cadastrar(int idMorador, int idPrestador, int idCategoria) {
 
         validarReferencias(idMorador, idPrestador, idCategoria);
 
@@ -40,24 +39,19 @@ public class IndicacaoController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RecursoDuplicadoException(
-                        "Esta indicação já está cadastrada."
-                );
+                throw new RecursoDuplicadoException("Esta indicação já está cadastrada.");
             }
 
             if ("23503".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Morador, prestador ou categoria informados "
-                                + "não existem."
-                );
+                throw new RegraDeNegocioException("Morador, prestador ou categoria informados "
+                                + "não existem.");
             }
 
             throw erroPersistencia("cadastrar", e);
         }
     }
 
-    public void alterar(long id, int idMorador,
-                        int idPrestador, int idCategoria,
+    public void alterar(long id, int idMorador, int idPrestador, int idCategoria,
                         LocalDateTime dataIndicacao) {
 
         buscar(id);
@@ -65,9 +59,7 @@ public class IndicacaoController {
         validarReferencias(idMorador, idPrestador, idCategoria);
 
         if (dataIndicacao == null) {
-            throw new RegraDeNegocioException(
-                    "Informe a data da indicação."
-            );
+            throw new RegraDeNegocioException("Informe a data da indicação.");
         }
 
         Indicacao indicacao = new Indicacao(
@@ -84,16 +76,12 @@ public class IndicacaoController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Já existe uma indicação com os dados informados."
-                );
+                throw new RegraDeNegocioException("Já existe uma indicação com os dados informados.");
             }
 
             if ("23503".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Morador, prestador ou categoria informados "
-                                + "não existem."
-                );
+                throw new RegraDeNegocioException("Morador, prestador ou categoria informados "
+                                + "não existem.");
             }
 
             verificarNaoEncontrado(e);
@@ -108,9 +96,7 @@ public class IndicacaoController {
             boolean excluido = dao.excluir(id);
 
             if (!excluido) {
-                throw new RecursoNaoEncontradoException(
-                        "Indicação com esse ID não encontrada."
-                );
+                throw new RecursoNaoEncontradoException("Indicação com esse ID não encontrada.");
             }
 
         } catch (SQLException e) {
@@ -145,21 +131,15 @@ public class IndicacaoController {
             int idMorador, int idPrestador, int idCategoria) {
 
         if (idMorador <= 0) {
-            throw new RegraDeNegocioException(
-                    "Informe um morador válido."
-            );
+            throw new RegraDeNegocioException("Informe um morador válido.");
         }
 
         if (idPrestador <= 0) {
-            throw new RegraDeNegocioException(
-                    "Informe um prestador válido."
-            );
+            throw new RegraDeNegocioException("Informe um prestador válido.");
         }
 
         if (idCategoria <= 0) {
-            throw new RegraDeNegocioException(
-                    "Informe uma categoria válida."
-            );
+            throw new RegraDeNegocioException("Informe uma categoria válida.");
         }
     }
 
@@ -170,23 +150,15 @@ public class IndicacaoController {
         if (mensagem != null) {
             String texto = mensagem.toLowerCase(Locale.ROOT);
 
-            if (texto.contains("não encontrado")
-                    || texto.contains("não encontrada")) {
+            if (texto.contains("não encontrado") || texto.contains("não encontrada")) {
 
-                throw new RecursoNaoEncontradoException(
-                        "Indicação não encontrada."
-                );
+                throw new RecursoNaoEncontradoException("Indicação não encontrada.");
             }
         }
     }
 
-    private IllegalStateException erroPersistencia(
-            String operacao, SQLException e) {
+    private IllegalStateException erroPersistencia(String operacao, SQLException e) {
 
-        return new IllegalStateException(
-                "Erro ao " + operacao
-                        + " indicação no banco de dados.",
-                e
-        );
+        return new IllegalStateException("Erro ao " + operacao + " indicação no banco de dados.", e);
     }
 }

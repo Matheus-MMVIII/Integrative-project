@@ -19,13 +19,10 @@ public class MoradorController {
         this.dao = dao;
     }
 
-    public Morador cadastrar(String nome, String email,
-                             String telefone, String bloco,
+    public Morador cadastrar(String nome, String email, String telefone, String bloco,
                              String unidade, boolean ativo) {
 
-        Morador morador = montarEValidar(
-                nome, email, telefone, bloco, unidade, ativo
-        );
+        Morador morador = montarEValidar(nome, email, telefone, bloco, unidade, ativo);
 
         try {
             dao.inserir(morador);
@@ -34,24 +31,19 @@ public class MoradorController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RecursoDuplicadoException(
-                        "Telefone ou e-mail já utilizados por outro morador."
-                );
+                throw new RecursoDuplicadoException("Telefone ou e-mail já utilizados por outro morador.");
             }
 
             throw erroPersistencia("cadastrar", e);
         }
     }
 
-    public void alterar(long id, String nome, String email,
-                        String telefone, String bloco,
+    public void alterar(long id, String nome, String email, String telefone, String bloco,
                         String unidade, boolean ativo) {
 
         buscar(id);
 
-        Morador morador = montarEValidar(
-                nome, email, telefone, bloco, unidade, ativo
-        );
+        Morador morador = montarEValidar(nome, email, telefone, bloco, unidade, ativo);
 
         morador.setId(id);
 
@@ -61,9 +53,7 @@ public class MoradorController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Telefone ou e-mail já utilizados por outro morador."
-                );
+                throw new RegraDeNegocioException("Telefone ou e-mail já utilizados por outro morador.");
             }
 
             verificarNaoEncontrado(e);
@@ -78,18 +68,14 @@ public class MoradorController {
             boolean excluido = dao.excluir(id);
 
             if (!excluido) {
-                throw new RecursoNaoEncontradoException(
-                        "Morador com esse ID não encontrado."
-                );
+                throw new RecursoNaoEncontradoException("Morador com esse ID não encontrado.");
             }
 
         } catch (SQLException e) {
 
             if ("23503".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Não é possível excluir este morador, "
-                                + "pois existem indicações vinculadas."
-                );
+                throw new RegraDeNegocioException("Não é possível excluir este morador, "
+                                + "pois existem indicações vinculadas.");
             }
 
             throw erroPersistencia("excluir", e);
@@ -130,15 +116,11 @@ public class MoradorController {
         unidade = limpar(unidade);
 
         if (nome.length() < 3) {
-            throw new RegraDeNegocioException(
-                    "O nome deve ter pelo menos 3 caracteres."
-            );
+            throw new RegraDeNegocioException("O nome deve ter pelo menos 3 caracteres.");
         }
 
         if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) {
-            throw new RegraDeNegocioException(
-                    "E-mail inválido."
-            );
+            throw new RegraDeNegocioException("E-mail inválido.");
         }
 
         String digitosTelefone = telefone.replaceAll("\\D", "");
@@ -147,27 +129,18 @@ public class MoradorController {
                 || digitosTelefone.length() < 8
                 || digitosTelefone.length() > 15) {
 
-            throw new RegraDeNegocioException(
-                    "Telefone inválido."
-            );
+            throw new RegraDeNegocioException("Telefone inválido.");
         }
 
         if (bloco.isEmpty()) {
-            throw new RegraDeNegocioException(
-                    "Informe o bloco do morador."
-            );
+            throw new RegraDeNegocioException("Informe o bloco do morador.");
         }
 
         if (unidade.isEmpty()) {
-            throw new RegraDeNegocioException(
-                    "Informe a unidade do morador."
-            );
+            throw new RegraDeNegocioException("Informe a unidade do morador.");
         }
 
-        return new Morador(
-                0L, nome, email, telefone,
-                bloco, unidade, ativo
-        );
+        return new Morador(0L, nome, email, telefone, bloco, unidade, ativo);
     }
 
     private String limpar(String texto) {
@@ -184,9 +157,7 @@ public class MoradorController {
             if (texto.contains("não encontrado")
                     || texto.contains("não encontrada")) {
 
-                throw new RecursoNaoEncontradoException(
-                        "Morador não encontrado."
-                );
+                throw new RecursoNaoEncontradoException("Morador não encontrado.");
             }
         }
     }
@@ -194,10 +165,6 @@ public class MoradorController {
     private IllegalStateException erroPersistencia(
             String operacao, SQLException e) {
 
-        return new IllegalStateException(
-                "Erro ao " + operacao
-                        + " morador no banco de dados.",
-                e
-        );
+        return new IllegalStateException("Erro ao " + operacao + " morador no banco de dados.", e);
     }
 }

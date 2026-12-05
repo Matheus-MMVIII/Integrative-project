@@ -30,9 +30,7 @@ public class CategoriaController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RecursoDuplicadoException(
-                        "Já existe uma categoria com esse nome."
-                );
+                throw new RecursoDuplicadoException("Já existe uma categoria com esse nome.");
             }
 
             throw erroPersistencia("cadastrar", e);
@@ -52,9 +50,7 @@ public class CategoriaController {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                throw new RegraDeNegocioException(
-                        "Já existe outra categoria com esse nome."
-                );
+                throw new RegraDeNegocioException("Já existe outra categoria com esse nome.");
             }
 
             verificarNaoEncontrado(e);
@@ -69,9 +65,7 @@ public class CategoriaController {
             boolean excluido = dao.excluir(id);
 
             if (!excluido) {
-                throw new RecursoNaoEncontradoException(
-                        "Categoria com esse ID não encontrada."
-                );
+                throw new RecursoNaoEncontradoException("Categoria com esse ID não encontrada.");
             }
 
         } catch (SQLException e) {
@@ -118,15 +112,11 @@ public class CategoriaController {
         descricao = limpar(descricao);
 
         if (nome.length() < 3) {
-            throw new RegraDeNegocioException(
-                    "O nome da categoria deve ter pelo menos 3 caracteres."
-            );
+            throw new RegraDeNegocioException("O nome da categoria deve ter pelo menos 3 caracteres.");
         }
 
         if (descricao.isEmpty()) {
-            throw new RegraDeNegocioException(
-                    "Informe a descrição da categoria."
-            );
+            throw new RegraDeNegocioException("Informe a descrição da categoria.");
         }
 
         Categoria categoria = new Categoria();
@@ -148,23 +138,15 @@ public class CategoriaController {
         if (mensagem != null) {
             String texto = mensagem.toLowerCase(Locale.ROOT);
 
-            if (texto.contains("não encontrado")
-                    || texto.contains("não encontrada")) {
+            if (texto.contains("não encontrado") || texto.contains("não encontrada")) {
 
-                throw new RecursoNaoEncontradoException(
-                        "Categoria não encontrada."
-                );
+                throw new RecursoNaoEncontradoException("Categoria não encontrada.");
             }
         }
     }
 
-    private IllegalStateException erroPersistencia(
-            String operacao, SQLException e) {
+    private IllegalStateException erroPersistencia(String operacao, SQLException e) {
 
-        return new IllegalStateException(
-                "Erro ao " + operacao
-                        + " categoria no banco de dados.",
-                e
-        );
+        return new IllegalStateException("Erro ao " + operacao + " categoria no banco de dados.", e);
     }
 }
