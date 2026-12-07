@@ -1,6 +1,5 @@
 package com.pi;
 
-import com.pi.view.EscolhaArmazenamento;
 import com.pi.view.TelaLogin;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -23,20 +22,23 @@ public final class Main {
             }
         } catch (Exception ignored) { }
 
-        while (true) {
-            String escolha = EscolhaArmazenamento.perguntarNaTela();
-            if (escolha == null) return;
-            try {
-                AppContext contexto = EscolhaArmazenamento.criar(escolha);
-                new TelaLogin(contexto).setVisible(true);
-                return;
-            } catch (Exception erro) {
-                JOptionPane.showMessageDialog(null,
-                        "Não foi possível conectar ao PostgreSQL.\n"
-                        + erro.getMessage()
-                        + "\n\nConfira o serviço, o banco indica_ai.",
-                        "Falha de conexão", JOptionPane.ERROR_MESSAGE);
-            }
+        try {
+            AppContext contexto = criar();
+            new TelaLogin(contexto).setVisible(true);
+            return;
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(null,
+                    "Não foi possível conectar ao PostgreSQL.\n"
+                    + erro.getMessage()
+                    + "\n\nConfira o serviço, o banco indica_ai.",
+                    "Falha de conexão", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    public static AppContext criar() throws Exception {
+        AppContext contexto = new AppContext();
+        // Força uma consulta simples antes de abrir a primeira tela.
+        contexto.getCategoriaController().listar();
+        return contexto;
     }
 }
