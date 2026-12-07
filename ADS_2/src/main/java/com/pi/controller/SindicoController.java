@@ -149,8 +149,8 @@ public class SindicoController {
 
         return new Sindico(
                 nome,
-                telefone,
                 email,
+                telefone,
                 cpf,
                 senha,
                 LocalDateTime.now()

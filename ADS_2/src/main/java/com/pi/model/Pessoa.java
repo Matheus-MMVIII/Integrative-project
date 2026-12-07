@@ -31,7 +31,7 @@ public class Pessoa {
     }
 
     public void setNome(String nome) {
-        if (nome.matches("\"^[\\p{L}\\p{M}]+(?:[ '\\-][\\p{L}\\p{M}]+)*$\"")) {
+        if (nome.matches("^[\\p{L}\\p{M}]+(?:[ '\\-][\\p{L}\\p{M}]+)*$")) {
             this.nome = nome;
             return;
         }
@@ -43,7 +43,7 @@ public class Pessoa {
     }
 
     public void setEmail(String email) {
-        if (email.matches(".*@.*")) {
+        if (email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
             this.email = email;
             return;
         }
