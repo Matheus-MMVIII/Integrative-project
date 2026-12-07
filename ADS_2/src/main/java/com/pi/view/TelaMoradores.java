@@ -30,7 +30,7 @@ public class TelaMoradores extends javax.swing.JFrame {
     public TelaMoradores(AppContext contexto) {
         this.contexto = contexto;
         initComponents();
-        setSize(950, 650);
+        setSize(950, 800);
         setLocationRelativeTo(null);
         TableMorador.setModel(modelo);
         btnImportarMoradores.setText("Cadastrar Morador");

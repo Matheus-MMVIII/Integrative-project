@@ -21,7 +21,7 @@ public class TelaCategoria extends javax.swing.JFrame {
     public TelaCategoria(AppContext contexto) {
         this.contexto = contexto;
         initComponents();
-        setSize(950, 650);
+        setSize(950, 800);
         setLocationRelativeTo(null);
         TableCategoria.setModel(modelo);
         btnCadastrar.addActionListener(e -> cadastrar());

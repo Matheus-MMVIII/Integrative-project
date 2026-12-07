@@ -26,7 +26,7 @@ public class TelaPrestadores extends javax.swing.JFrame {
     public TelaPrestadores(AppContext contexto) {
         this.contexto = contexto;
         initComponents();
-        setSize(950, 650);
+        setSize(950, 800);
         setLocationRelativeTo(null);
         TablePrestador.setModel(modelo);
         btnCadastrar.addActionListener(e -> salvar());

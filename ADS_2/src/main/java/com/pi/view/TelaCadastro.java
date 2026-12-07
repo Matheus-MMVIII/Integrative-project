@@ -27,7 +27,7 @@ public class TelaCadastro extends javax.swing.JFrame {
         txtConfirmarSenha.setText("");
         btnSalvar.addActionListener(e -> salvar());
         btnCancelar.addActionListener(e -> voltarLogin());
-        setSize(950, 650);
+        setSize(650, 650);
         setLocationRelativeTo(null);
     }
 
